@@ -1,0 +1,261 @@
+{
+  "collection": "Fading Millennial Hong Kong Slang",
+  "records": [
+    {
+      "id": "REC-001",
+      "title": "囧",
+      "type": "image",
+      "file": "media/gwing.HEIC",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the exact facial expression and tone when people used this word",
+      "certainty": 3
+    },
+    {
+      "id": "REC-002",
+      "title": "紅都面曬",
+      "type": "image",
+      "file": "media/shyface.HEIC",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "how embarrassed or dramatic the original context was",
+      "certainty": 3
+    },
+    {
+      "id": "REC-003",
+      "title": "O嘴",
+      "type": "image",
+      "file": "media/omouth.HEIC",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the shocked sound that usually came with the face",
+      "certainty": 3
+    },
+    {
+      "id": "REC-004",
+      "title": "木嘴",
+      "type": "image",
+      "file": "media/wood.HEIC",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the awkward silence that followed this expression",
+      "certainty": 3
+    },
+    {
+      "id": "REC-005",
+      "title": "講呢啲",
+      "type": "image",
+      "file": "media/talk.HEIC",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the dismissive tone people used when saying it",
+      "certainty": 3
+    },
+    {
+      "id": "REC-006",
+      "title": "食塞米",
+      "type": "image",
+      "file": "media/corn.HEIC",
+      "additional_files":[
+        {
+            "type":"image",
+            "file":"media/corn.jpeg"
+        }
+      ],
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the playful teasing atmosphere when this was said",
+      "certainty": 3
+    },
+    {
+      "id": "REC-007",
+      "title": "壞過凱婷",
+      "type": "image",
+      "file": "media/shesobad.HEIC",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the original story and why it became a meme",
+      "certainty": 3
+    },
+    {
+      "id": "REC-008",
+      "title": "Kai子",
+      "type": "image",
+      "file": "media/kai.HEIC",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "how casually people used this to call someone silly",
+      "certainty": 3
+    },
+    {
+      "id": "REC-009",
+      "title": "派膠",
+      "type": "image",
+      "file": "media/plastic.webp",
+      "additional_files":[
+        {
+            "type":"text",
+            "file":"media/plastic.txt"
+        }
+      ],
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the internet forum context where this was common",
+      "certainty": 3
+    },
+    {
+      "id": "REC-010",
+      "title": "GG",
+      "type": "image",
+      "file": "media/gg.jpeg",
+      "additional_files":[
+        {
+            "type":"text",
+            "file":"media/gg.txt"
+        }
+      ],
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the exact moment of defeat or joke when people typed GG",
+      "certainty": 3
+    },
+    {
+      "id": "REC-011",
+      "title": "醉愛xx",
+      "type": "image",
+      "file": "media/drunk.jpeg",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the melodramatic online aesthetic of that era",
+      "certainty": 3
+    },
+    {
+      "id": "REC-012",
+      "title": "Chok",
+      "type": "image",
+      "file": "media/chok.png",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the posing culture and photos that went with it",
+      "certainty": 3
+    },
+    {
+      "id": "REC-013",
+      "title": "爆Seed",
+      "type": "image",
+      "file": "media/seed1.png",
+      "additional_files":[
+        {
+            "type":"sound",
+            "file":"media/ExplodeSeed.m4a"
+        }
+      ],
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the visual of someone actually exploding with energy",
+      "certainty": 3
+    },
+    {
+      "id": "REC-014",
+      "title": "屈機",
+      "type": "image",
+      "file": "media/game1.png",
+      "date": "2026-12-14",
+      "place": "home",
+      "recorder": "Jessie Law",
+      "not_captured": "the gaming context and the feeling of unfair advantage",
+      "certainty": 3
+    },
+    {
+      "id": "REC-015",
+      "title": "夏日熱辣辣",
+      "type": "sound",
+      "file": "media/hotaf.mp4",
+      "date": "2000s",
+      "place": "TVB",
+      "recorder": "Jessie Law",
+      "not_captured": "the full nostalgic summer atmosphere of the original clip",
+      "certainty": 3
+    },
+    {
+      "id": "REC-016",
+      "title": "我有壓力 你有壓力",
+      "type": "sound",
+      "file": "media/pressure.mp4",
+      "date": "2000s",
+      "place": "unknown",
+      "recorder": "Jessie Law",
+      "not_captured": "the original bus argument tension and public reaction",
+      "certainty": 3
+    },
+    {
+      "id": "REC-017",
+      "title": "係愛呀定係責任呀",
+      "type": "sound",
+      "file": "media/poverty.mp4",
+      "date": "2010s",
+      "place": "unknown",
+      "recorder": "Jessie Law",
+      "not_captured": "the full emotional context of the original scene",
+      "certainty": 3
+    },
+    {
+      "id": "REC-018",
+      "title": "你有咩問題呀",
+      "type": "image",
+      "file": "media/wtsyrpbm.jpeg",
+      "additional_files":[
+        {
+            "type":"text",
+            "file":"media/wtsyrpbm.txt"
+        }
+      ],
+      "date": "2019",
+      "place": "KMB bus",
+      "recorder": "Jessie Law",
+      "not_captured": "the live absurd loop and the driver's calm tone",
+      "certainty": 3
+    },
+    {
+      "id": "REC-019",
+      "title": "我有特別既朗誦技巧",
+      "type": "text",
+      "file": "media/poemskills.txt",
+      "additional_files":[
+        {
+            "type":"sound",
+            "file":"media/Poem.m4a"
+        }
+      ],
+      "date": "2010s",
+      "place": "RTHK",
+      "recorder": "Jessie Law",
+      "not_captured": "the actual performance voice and the viral reaction",
+      "certainty": 3
+    },
+    {
+      "id": "REC-020",
+      "title": "我要食魚翅呀",
+      "type": "image",
+      "file": "media/fin.png",
+      "date": "2010s",
+      "place": "unknown",
+      "recorder": "Jessie Law",
+      "not_captured": "the full comedic delivery and surrounding context",
+      "certainty": 3
+    }
+  ]
+}
