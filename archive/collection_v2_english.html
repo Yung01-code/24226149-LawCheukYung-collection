@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>When Catchphrases Die — Collection</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    /* Fixed heading */
+    #heading-bar {
+      background: #111;
+      border-bottom: 1px solid #333;
+      padding: 14px 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    #heading-bar h1 {
+      font-size: 18px;
+      font-weight: 500;
+      color: #ffd700;
+      letter-spacing: 0.3px;
+    }
+    #heading-bar p {
+      font-size: 13px;
+      color: #888;
+      margin-top: 4px;
+    }
+    /* Main layout */
+    #layout {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+    /* Left sidebar */
+    #sidebar {
+      width: 320px;
+      background: #1a1a1a;
+      border-right: 1px solid #333;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    #sidebar h2 {
+      padding: 16px;
+      background: #111;
+      border-bottom: 1px solid #333;
+      font-size: 15px;
+      color: #ccc;
+    }
+    .record-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid #2a2a2a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+    .record-item:hover, .record-item.active {
+      background: #252525;
+    }
+    .type-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .type-image { background: #3a5a80; }
+    .type-sound { background: #805a3a; }
+    .type-text { background: #3a805a; }
+    .type-video { background: #803a5a; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-jyutping { font-size: 11px; color: #888; }
+    .item-date { font-size: 12px; color: #666; margin-top: 2px; }
+    /* Main content */
+    #main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      background: #141414;
+    }
+    #detail { max-width: 800px; margin: 0 auto; }
+    #detail h1 { font-size: 26px; margin-bottom: 4px; }
+    .jyutping { font-size: 14px; color: #aaa; margin-bottom: 12px; }
+    .meta { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+    .record-id { font-family: monospace; color: #ffd700; }
+    .media-container { margin-bottom: 24px; }
+    .media-container img, .media-container video {
+      max-width: 100%;
+      border-radius: 8px;
+      background: #222;
+    }
+    .media-container audio { width: 100%; margin-top: 8px; }
+    .text-content {
+      background: #1e1e1e;
+      padding: 16px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-family: monospace;
+      border: 1px solid #333;
+    }
+    /* not_captured + certainty */
+    .not-captured {
+      margin-top: 24px;
+      padding: 16px;
+      background: #1a1208;
+      border-left: 4px solid #ffaa00;
+      border-radius: 4px;
+    }
+    .not-captured h3 {
+      color: #ffaa00;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+    .not-captured p {
+      opacity: 0.75;
+      filter: blur(0.3px);
+      transition: opacity 0.3s, filter 0.3s;
+      line-height: 1.5;
+    }
+    .not-captured p:hover {
+      opacity: 1;
+      filter: blur(0);
+    }
+    .certainty-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #333;
+      font-size: 13px;
+      color: #bbb;
+    }
+    .certainty-box strong { color: #ffd700; }
+    .certainty-explain {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #888;
+      line-height: 1.4;
+    }
+    .additional { margin-top: 16px; }
+    .additional h4 { margin-bottom: 8px; color: #ccc; }
+    /* Right MK sidebar */
+    #mk-sidebar {
+      width: 260px;
+      background: #0a0a0a;
+      border-left: 1px solid #333;
+      overflow-y: auto;
+      flex-shrink: 0;
+      padding: 12px;
+    }
+    #mk-sidebar img {
+      width: 100%;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      display: block;
+    }
+    .empty { color: #666; text-align: center; margin-top: 40px; }
+    @media (max-width: 1100px) {
+      #mk-sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="heading-bar">
+    <h1>“When catchphrases die, a generation’s shared language dies with them.”</h1>
+    <p>A collection of fading millennial Hong Kong slang</p>
+  </div>
+
+  <div id="layout">
+    <div id="sidebar">
+      <h2>Records <span id="count"></span></h2>
+      <div id="list"></div>
+    </div>
+    <div id="main">
+      <div id="detail">
+        <div class="empty">Select a record from the left</div>
+      </div>
+    </div>
+    <div id="mk-sidebar">
+      <img src="media/bkg1.webp" alt="MK style 1">
+      <img src="media/bkg2.webp" alt="MK style 2">
+      <img src="media/bkg3.webp" alt="MK style 3">
+    </div>
+  </div>
+
+  <script>
+    const listEl = document.getElementById('list');
+    const detailEl = document.getElementById('detail');
+    const countEl = document.getElementById('count');
+    let records = [];
+
+    // Optional Jyutping map (add more as needed)
+    const jyutpingMap = {
+      "囧": "gwing2",
+      "紅都面曬": "hung4 dou1 min6 saai3",
+      "O嘴": "O zeoi2",
+      "木嘴": "muk6 zeoi2",
+      "講呢啲": "gong2 ni1 di1",
+      "食塞米": "sik6 sak1 mai5",
+      "壞過凱婷": "waai6 gwo3 hoi2 ting4",
+      "Kai子": "kaai1 zi2",
+      "派膠": "paai3 gaau1",
+      "GG": "GG",
+      "醉愛xx": "zeoi3 oi3",
+      "Chok": "cok3",
+      "爆Seed": "baau3 seed",
+      "屈機": "wat1 gei1",
+      "夏日熱辣辣": "haa6 jat6 jit6 laat6 laat6",
+      "我有壓力 你有壓力": "ngo5 jau5 aat3 lik6 nei5 jau5 aat3 lik6",
+      "係愛呀定係責任呀": "hai6 oi3 aa1 ding6 hai6 zaak3 jam6 aa1",
+      "你有咩問題呀": "nei5 jau5 me1 man6 tai4 aa1",
+      "我有特別既朗誦技巧": "ngo5 jau5 dak6 bit6 gei3 long5 zung6 gei6 haau6",
+      "我要食魚翅呀": "ngo5 jiu3 sik6 jyu4 ci3 aa1"
+    };
+
+    function getTypeIcon(type) {
+      if (type === 'image') return '🖼';
+      if (type === 'sound') return '🔊';
+      if (type === 'text') return '📄';
+      if (type === 'video') return '🎬';
+      return '•';
+    }
+
+    function getTypeClass(type) {
+      if (type === 'image') return 'type-image';
+      if (type === 'sound') return 'type-sound';
+      if (type === 'text') return 'type-text';
+      return 'type-video';
+    }
+
+    function getJyutping(title) {
+      return jyutpingMap[title] || '';
+    }
+
+    function renderList() {
+      countEl.textContent = `(${records.length})`;
+      listEl.innerHTML = records.map((r, i) => {
+        const jp = getJyutping(r.title);
+        return `
+          <div class="record-item" data-index="${i}">
+            <div class="type-icon ${getTypeClass(r.type)}">${getTypeIcon(r.type)}</div>
+            <div class="item-info">
+              <div class="item-title">${r.title}</div>
+              ${jp ? `<div class="item-jyutping">${jp}</div>` : ''}
+              <div class="item-date">${r.date}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.record-item').forEach(item => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.record-item').forEach(el => el.classList.remove('active'));
+          item.classList.add('active');
+          showDetail(parseInt(item.dataset.index));
+        });
+      });
+    }
+
+    async function loadText(url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return '[Unable to load text file]';
+        return await res.text();
+      } catch {
+        return '[Unable to load text file]';
+      }
+    }
+
+    async function showDetail(index) {
+      const r = records[index];
+      const jp = getJyutping(r.title);
+      let mediaHtml = '';
+
+      if (r.type === 'image') {
+        mediaHtml = `<img src="${r.file}" alt="${r.title}">`;
+      } else if (r.type === 'sound' || r.type === 'video') {
+        const tag = r.file.endsWith('.mp4') ? 'video' : 'audio';
+        mediaHtml = `<${tag} controls src="${r.file}"></${tag}>`;
+      } else if (r.type === 'text') {
+        const text = await loadText(r.file);
+        mediaHtml = `<div class="text-content">${text}</div>`;
+      }
+
+      let additionalHtml = '';
+      if (r.additional_files && r.additional_files.length) {
+        additionalHtml = '<div class="additional"><h4>Additional media</h4>';
+        for (const af of r.additional_files) {
+          if (af.type === 'image') {
+            additionalHtml += `<img src="${af.file}" alt="additional" style="max-width:100%; margin-top:8px; border-radius:6px;">`;
+          } else if (af.type === 'sound' || af.type === 'video') {
+            const tag = af.file.endsWith('.mp4') ? 'video' : 'audio';
+            additionalHtml += `<${tag} controls src="${af.file}" style="width:100%; margin-top:8px;"></${tag}>`;
+          } else if (af.type === 'text') {
+            const text = await loadText(af.file);
+            additionalHtml += `<div class="text-content" style="margin-top:8px;">${text}</div>`;
+          }
+        }
+        additionalHtml += '</div>';
+      }
+
+      detailEl.innerHTML = `
+        <h1>${r.title}</h1>
+        ${jp ? `<div class="jyutping">${jp}</div>` : ''}
+        <div class="meta">
+          <span class="record-id">${r.id}</span> · ${r.date} · ${r.place} · ${r.recorder}
+        </div>
+        <div class="media-container">${mediaHtml}</div>
+        ${additionalHtml}
+        <div class="not-captured">
+          <h3>not_captured</h3>
+          <p>${r.not_captured}</p>
+          <div class="certainty-box">
+            <strong>certainty: ${r.certainty} / 5</strong>
+            <div class="certainty-explain">
+              1 = one person’s memory, years later &nbsp;·&nbsp; 5 = something that can be proven
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('records.json');
+        if (!res.ok) throw new Error('Failed to load');
+        const data = await res.json();
+        records = data.records || data;
+        renderList();
+        if (records.length) {
+          document.querySelector('.record-item').classList.add('active');
+          showDetail(0);
+        }
+      } catch (e) {
+        detailEl.innerHTML = `
+          <div class="empty">
+            Unable to load records.json<br>
+            Make sure you are serving the folder<br>
+            (e.g. python3 -m http.server)
+          </div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

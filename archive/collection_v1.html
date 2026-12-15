@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fading Millennial Hong Kong Slang — Collection</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: #0f0f0f;
+      color: #e0e0e0;
+      height: 100vh;
+      display: flex;
+      overflow: hidden;
+    }
+    /* Left sidebar */
+    #sidebar {
+      width: 320px;
+      background: #1a1a1a;
+      border-right: 1px solid #333;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+    #sidebar h2 {
+      padding: 16px;
+      background: #111;
+      border-bottom: 1px solid #333;
+      font-size: 16px;
+      color: #ffd700;
+    }
+    .record-item {
+      padding: 12px 16px;
+      border-bottom: 1px solid #2a2a2a;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.2s;
+    }
+    .record-item:hover, .record-item.active {
+      background: #252525;
+    }
+    .type-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .type-image { background: #3a5a80; }
+    .type-sound { background: #805a3a; }
+    .type-text { background: #3a805a; }
+    .type-video { background: #803a5a; }
+    .item-info { flex: 1; min-width: 0; }
+    .item-title { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-date { font-size: 12px; color: #888; margin-top: 2px; }
+    /* Main content */
+    #main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      background: #141414;
+    }
+    #detail { max-width: 800px; margin: 0 auto; }
+    #detail h1 { font-size: 28px; margin-bottom: 8px; }
+    .meta { color: #aaa; font-size: 14px; margin-bottom: 20px; }
+    .media-container { margin-bottom: 24px; }
+    .media-container img, .media-container video {
+      max-width: 100%;
+      border-radius: 8px;
+      background: #222;
+    }
+    .media-container audio { width: 100%; margin-top: 8px; }
+    .text-content {
+      background: #1e1e1e;
+      padding: 16px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-family: monospace;
+      border: 1px solid #333;
+    }
+    /* not_captured highlight with light decay */
+    .not-captured {
+      margin-top: 24px;
+      padding: 16px;
+      background: #1a1208;
+      border-left: 4px solid #ffaa00;
+      border-radius: 4px;
+    }
+    .not-captured h3 {
+      color: #ffaa00;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    .not-captured p {
+      opacity: 0.75;
+      filter: blur(0.3px);
+      transition: opacity 0.3s, filter 0.3s;
+    }
+    .not-captured p:hover {
+      opacity: 1;
+      filter: blur(0);
+    }
+    .additional { margin-top: 16px; }
+    .additional h4 { margin-bottom: 8px; color: #ccc; }
+    /* Right MK sidebar */
+    #mk-sidebar {
+      width: 280px;
+      background: #0a0a0a;
+      border-left: 1px solid #333;
+      overflow-y: auto;
+      flex-shrink: 0;
+      padding: 12px;
+    }
+    #mk-sidebar img {
+      width: 100%;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      display: block;
+    }
+    .empty { color: #666; text-align: center; margin-top: 40px; }
+    @media (max-width: 1100px) {
+      #mk-sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <h2>收藏紀錄 <span id="count"></span></h2>
+    <div id="list"></div>
+  </div>
+  <div id="main">
+    <div id="detail">
+      <div class="empty">請從左邊選擇一筆紀錄</div>
+    </div>
+  </div>
+  <div id="mk-sidebar">
+    <img src="media/bkg1.webp" alt="MK style 1">
+    <img src="media/bkg2.webp" alt="MK style 2">
+    <img src="media/bkg3.webp" alt="MK style 3">
+  </div>
+
+  <script>
+    const listEl = document.getElementById('list');
+    const detailEl = document.getElementById('detail');
+    const countEl = document.getElementById('count');
+    let records = [];
+
+    function getTypeIcon(type) {
+      if (type === 'image') return '🖼';
+      if (type === 'sound') return '🔊';
+      if (type === 'text') return '📄';
+      if (type === 'video') return '🎬';
+      return '•';
+    }
+
+    function getTypeClass(type) {
+      if (type === 'image') return 'type-image';
+      if (type === 'sound') return 'type-sound';
+      if (type === 'text') return 'type-text';
+      return 'type-video';
+    }
+
+    function renderList() {
+      countEl.textContent = `(${records.length})`;
+      listEl.innerHTML = records.map((r, i) => `
+        <div class="record-item" data-index="${i}">
+          <div class="type-icon ${getTypeClass(r.type)}">${getTypeIcon(r.type)}</div>
+          <div class="item-info">
+            <div class="item-title">${r.title}</div>
+            <div class="item-date">${r.date}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.record-item').forEach(item => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.record-item').forEach(el => el.classList.remove('active'));
+          item.classList.add('active');
+          showDetail(parseInt(item.dataset.index));
+        });
+      });
+    }
+
+    async function loadText(url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) return '[無法載入文字檔]';
+        return await res.text();
+      } catch {
+        return '[無法載入文字檔]';
+      }
+    }
+
+    async function showDetail(index) {
+      const r = records[index];
+      let mediaHtml = '';
+
+      // Primary media
+      if (r.type === 'image') {
+        mediaHtml = `<img src="${r.file}" alt="${r.title}">`;
+      } else if (r.type === 'sound' || r.type === 'video') {
+        const tag = r.file.endsWith('.mp4') ? 'video' : 'audio';
+        mediaHtml = `<${tag} controls src="${r.file}"></${tag}>`;
+      } else if (r.type === 'text') {
+        const text = await loadText(r.file);
+        mediaHtml = `<div class="text-content">${text}</div>`;
+      }
+
+      // Additional files
+      let additionalHtml = '';
+      if (r.additional_files && r.additional_files.length) {
+        additionalHtml = '<div class="additional"><h4>其他媒體</h4>';
+        for (const af of r.additional_files) {
+          if (af.type === 'image') {
+            additionalHtml += `<img src="${af.file}" alt="additional" style="max-width:100%; margin-top:8px; border-radius:6px;">`;
+          } else if (af.type === 'sound' || af.type === 'video') {
+            const tag = af.file.endsWith('.mp4') ? 'video' : 'audio';
+            additionalHtml += `<${tag} controls src="${af.file}" style="width:100%; margin-top:8px;"></${tag}>`;
+          } else if (af.type === 'text') {
+            const text = await loadText(af.file);
+            additionalHtml += `<div class="text-content" style="margin-top:8px;">${text}</div>`;
+          }
+        }
+        additionalHtml += '</div>';
+      }
+
+      detailEl.innerHTML = `
+        <h1>${r.title}</h1>
+        <div class="meta">
+          ${r.date} · ${r.place} · ${r.recorder} · certainty: ${r.certainty}
+        </div>
+        <div class="media-container">${mediaHtml}</div>
+        ${additionalHtml}
+        <div class="not-captured">
+          <h3>not_captured</h3>
+          <p>${r.not_captured}</p>
+        </div>
+      `;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('records.json');
+        if (!res.ok) throw new Error('Failed to load');
+        const data = await res.json();
+        records = data.records || data;
+        renderList();
+        if (records.length) {
+          document.querySelector('.record-item').classList.add('active');
+          showDetail(0);
+        }
+      } catch (e) {
+        detailEl.innerHTML = `
+          <div class="empty">
+            無法載入 records.json<br>
+            請確認你正在用本地伺服器開啟此頁面<br>
+            （例如 python3 -m http.server）
+          </div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -10,7 +10,7 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "the exact facial expression and tone when people used this word",
-      "certainty": 3
+      "certainty": 2
     },
     {
       "id": "REC-002",
@@ -21,7 +21,7 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "how embarrassed or dramatic the original context was",
-      "certainty": 3
+      "certainty": 4
     },
     {
       "id": "REC-003",
@@ -43,7 +43,7 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "the awkward silence that followed this expression",
-      "certainty": 3
+      "certainty": 1
     },
     {
       "id": "REC-005",
@@ -54,7 +54,7 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "the dismissive tone people used when saying it",
-      "certainty": 3
+      "certainty": 4
     },
     {
       "id": "REC-006",
@@ -64,14 +64,14 @@
       "additional_files":[
         {
             "type":"image",
-            "file":"media/corn.jpeg"
+            "file":"media/corn.png"
         }
       ],
       "date": "2026-12-14",
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "the playful teasing atmosphere when this was said",
-      "certainty": 3
+      "certainty": 5
     },
     {
       "id": "REC-007",
@@ -93,7 +93,7 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "how casually people used this to call someone silly",
-      "certainty": 3
+      "certainty": 1
     },
     {
       "id": "REC-009",
@@ -127,7 +127,7 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "the exact moment of defeat or joke when people typed GG",
-      "certainty": 3
+      "certainty": 2
     },
     {
       "id": "REC-011",
@@ -149,7 +149,7 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "the posing culture and photos that went with it",
-      "certainty": 3
+      "certainty": 2
     },
     {
       "id": "REC-013",
@@ -166,7 +166,7 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "the visual of someone actually exploding with energy",
-      "certainty": 3
+      "certainty": 2
     },
     {
       "id": "REC-014",
@@ -177,46 +177,46 @@
       "place": "home",
       "recorder": "Jessie Law",
       "not_captured": "the gaming context and the feeling of unfair advantage",
-      "certainty": 3
+      "certainty": 2
     },
     {
       "id": "REC-015",
       "title": "夏日熱辣辣",
-      "type": "sound",
+      "type": "video",
       "file": "media/hotaf.mp4",
       "date": "2000s",
       "place": "TVB",
       "recorder": "Jessie Law",
       "not_captured": "the full nostalgic summer atmosphere of the original clip",
-      "certainty": 3
+      "certainty": 2
     },
     {
       "id": "REC-016",
       "title": "我有壓力 你有壓力",
-      "type": "sound",
+      "type": "video",
       "file": "media/pressure.mp4",
       "date": "2000s",
       "place": "unknown",
       "recorder": "Jessie Law",
-      "not_captured": "the original bus argument tension and public reaction",
-      "certainty": 3
+      "not_captured": "the original bus argument tension and the spike of public using this phrase",
+      "certainty": 4
     },
     {
       "id": "REC-017",
       "title": "係愛呀定係責任呀",
-      "type": "sound",
+      "type": "video",
       "file": "media/poverty.mp4",
       "date": "2010s",
       "place": "unknown",
       "recorder": "Jessie Law",
-      "not_captured": "the full emotional context of the original scene",
-      "certainty": 3
+      "not_captured": "the full emotional context of the original scene, the 'love' we as HongKonger has towards working",
+      "certainty": 4
     },
     {
       "id": "REC-018",
       "title": "你有咩問題呀",
       "type": "image",
-      "file": "media/wtsyrpbm.jpeg",
+      "file": "media/wtsyrpbm.png",
       "additional_files":[
         {
             "type":"text",
@@ -226,12 +226,12 @@
       "date": "2019",
       "place": "KMB bus",
       "recorder": "Jessie Law",
-      "not_captured": "the live absurd loop and the driver's calm tone",
-      "certainty": 3
+      "not_captured": "the live absurd loop and the driver's calm tone, the laughter of netizens when watching this absurd comedy",
+      "certainty": 4
     },
     {
       "id": "REC-019",
-      "title": "我有特別既朗誦技巧",
+      "title": "我有特別既朗誦技巧 I have special recitation skills",
       "type": "text",
       "file": "media/poemskills.txt",
       "additional_files":[
@@ -243,19 +243,25 @@
       "date": "2010s",
       "place": "RTHK",
       "recorder": "Jessie Law",
-      "not_captured": "the actual performance voice and the viral reaction",
-      "certainty": 3
+      "not_captured": "the actual performance voice and the viral trend of reanaction amongst students",
+      "certainty": 4
     },
     {
       "id": "REC-020",
       "title": "我要食魚翅呀",
       "type": "image",
       "file": "media/fin.png",
+      "additional_files":[
+        {
+            "type":"text",
+            "file":"media/fin.png"
+        }
+      ],
       "date": "2010s",
       "place": "unknown",
       "recorder": "Jessie Law",
       "not_captured": "the full comedic delivery and surrounding context",
-      "certainty": 3
+      "certainty": 4
     }
   ]
 }
