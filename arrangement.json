@@ -1,0 +1,190 @@
+{
+  "made_with": "ARTT3005 board",
+  "board_heading": null,
+  "recorder_is": "person",
+  "key_mapping": {
+    "id": "id",
+    "title": "title",
+    "type": "",
+    "file": "file",
+    "date": "date",
+    "place": "place",
+    "recorder": "recorder",
+    "not_captured": "not_captured",
+    "certainty": "certainty",
+    "additional_files": ""
+  },
+  "extra_fields": [
+    "type",
+    "additional_files"
+  ],
+  "shown_on_card": null,
+  "groups": [
+    {
+      "heading": "Classic Internet memes",
+      "members": [
+        "REC-020",
+        "REC-019",
+        "REC-018",
+        "REC-017",
+        "REC-016",
+        "REC-015"
+      ]
+    },
+    {
+      "heading": "Faces that once marked a shared reaction",
+      "members": [
+        "REC-004",
+        "REC-003",
+        "REC-002",
+        "REC-001",
+        "REC-012"
+      ]
+    },
+    {
+      "heading": "Persona",
+      "members": [
+        "REC-007",
+        "REC-006",
+        "REC-008"
+      ]
+    },
+    {
+      "heading": "words that came from games and early internet",
+      "members": [
+        "REC-010",
+        "REC-013",
+        "REC-014"
+      ]
+    },
+    {
+      "heading": "\"MK\" slangs",
+      "members": [
+        "REC-011",
+        "REC-005"
+      ]
+    }
+  ],
+  "positions": {
+    "REC-001": {
+      "x": 0,
+      "y": 0.2746,
+      "world_x": 89,
+      "world_y": -30
+    },
+    "REC-002": {
+      "x": 0.1665,
+      "y": 0.2746,
+      "world_x": 274,
+      "world_y": -30
+    },
+    "REC-003": {
+      "x": 0.3331,
+      "y": 0.2746,
+      "world_x": 459,
+      "world_y": -30
+    },
+    "REC-004": {
+      "x": 0.4996,
+      "y": 0.2746,
+      "world_x": 644,
+      "world_y": -30
+    },
+    "REC-005": {
+      "x": 0.3035,
+      "y": 0.6502,
+      "world_x": 426,
+      "world_y": 224
+    },
+    "REC-006": {
+      "x": 0.7238,
+      "y": 0.2589,
+      "world_x": 893,
+      "world_y": -41
+    },
+    "REC-007": {
+      "x": 0.8832,
+      "y": 0.1483,
+      "world_x": 1070,
+      "world_y": -115
+    },
+    "REC-008": {
+      "x": 0.7235,
+      "y": 0,
+      "world_x": 893,
+      "world_y": -216
+    },
+    "REC-009": {
+      "x": 0.0593,
+      "y": 0.6515,
+      "world_x": 155,
+      "world_y": 225
+    },
+    "REC-010": {
+      "x": 0.6819,
+      "y": 0.66,
+      "world_x": 847,
+      "world_y": 230
+    },
+    "REC-011": {
+      "x": 0.4813,
+      "y": 0.6546,
+      "world_x": 624,
+      "world_y": 227
+    },
+    "REC-012": {
+      "x": 0.2406,
+      "y": 0.0358,
+      "world_x": 357,
+      "world_y": -191
+    },
+    "REC-013": {
+      "x": 0.8335,
+      "y": 0.6541,
+      "world_x": 1015,
+      "world_y": 226
+    },
+    "REC-014": {
+      "x": 1,
+      "y": 0.6541,
+      "world_x": 1200,
+      "world_y": 226
+    },
+    "REC-015": {
+      "x": 0.0007,
+      "y": 1,
+      "world_x": 90,
+      "world_y": 460
+    },
+    "REC-016": {
+      "x": 0.1672,
+      "y": 1,
+      "world_x": 275,
+      "world_y": 460
+    },
+    "REC-017": {
+      "x": 0.3337,
+      "y": 1,
+      "world_x": 460,
+      "world_y": 460
+    },
+    "REC-018": {
+      "x": 0.5002,
+      "y": 1,
+      "world_x": 645,
+      "world_y": 460
+    },
+    "REC-019": {
+      "x": 0.6668,
+      "y": 1,
+      "world_x": 830,
+      "world_y": 460
+    },
+    "REC-020": {
+      "x": 0.8333,
+      "y": 1,
+      "world_x": 1015,
+      "world_y": 460
+    }
+  }
+}
